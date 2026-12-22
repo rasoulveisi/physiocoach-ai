@@ -9,7 +9,7 @@ Establish a robust HTTP client connecting to `physiocoach-ai-api`, implement JWT
 
 ### 2.1 API Client (`src/api/client.ts`)
 - Base URL configuration:
-  - Default: `https://physiocoach-ai-api.otconnect.ir/api/v1`
+  - Default: `https://physiocoach-api.devbench.ir/api/v1`
   - Fallback / Dev: Configurable via environment variable or in-app toggle.
 - Request Interceptor:
   - Automatically attaches `Authorization: Bearer <accessToken>` if available.
@@ -43,5 +43,5 @@ Establish a robust HTTP client connecting to `physiocoach-ai-api`, implement JWT
 
 ## 3. Verification & Definition of Done
 1. `npx tsc --noEmit` returns **0 errors**.
-2. Successfully logs in against live production API (`https://physiocoach-ai-api.otconnect.ir`) and persists tokens across app reboots.
+2. Successfully logs in against live production API (`https://physiocoach-api.devbench.ir`) and persists tokens across app reboots.
 3. Git commit: `feat(mobile): implement api client, jwt auth context, and login/register screens`.

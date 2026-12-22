@@ -6,7 +6,7 @@ Current Cloudflare Pages deployment:
 Production web: https://physiocoach.devbench.ir
 Development web: https://dev.physiocoach-ai-web.pages.dev
 Production API: https://physiocoach-api.devbench.ir/api/v1
-Development API: https://physiocoach-ai-api-dev.otconnect.ir/api/v1
+Development API: https://physiocoach-api-dev.devbench.ir/api/v1
 Auth provider: first-party API JWT + rotating refresh tokens
 AI provider: OpenRouter through the Cloudflare Worker
 ```
@@ -38,7 +38,7 @@ Set these Pages variables:
 ```text
 # dev
 NG_APP_ENV=development
-NG_APP_API_BASE_URL=https://physiocoach-ai-api-dev.otconnect.ir/api/v1
+NG_APP_API_BASE_URL=https://physiocoach-api-dev.devbench.ir/api/v1
 
 # production
 NG_APP_ENV=production
@@ -60,7 +60,7 @@ Local env files use the same values:
 After deploy:
 
 ```bash
-curl -s "https://physiocoach.otconnect.ir/config.js?check=$(date +%s)"
+curl -s "https://physiocoach.devbench.ir/config.js?check=$(date +%s)"
 curl -s "https://dev.physiocoach-ai-web.pages.dev/config.js?check=$(date +%s)"
 pnpm smoke:web:prod
 pnpm smoke:web:dev
@@ -70,7 +70,7 @@ Expected production config:
 
 ```js
 window.__PHYSIOCOACH_CONFIG__ = {
-  apiUrl: 'https://physiocoach-ai-api.otconnect.ir/api/v1',
+  apiUrl: 'https://physiocoach-api.devbench.ir/api/v1',
   environment: 'production',
 };
 ```
@@ -79,7 +79,7 @@ Expected development config:
 
 ```js
 window.__PHYSIOCOACH_CONFIG__ = {
-  apiUrl: 'https://physiocoach-ai-api-dev.otconnect.ir/api/v1',
+  apiUrl: 'https://physiocoach-api-dev.devbench.ir/api/v1',
   environment: 'development',
 };
 ```
@@ -87,15 +87,15 @@ window.__PHYSIOCOACH_CONFIG__ = {
 ## API Checks
 
 ```bash
-curl -i https://physiocoach-ai-api-dev.otconnect.ir/api/v1/health
-curl -i -X OPTIONS "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/assessments" \
+curl -i https://physiocoach-api-dev.devbench.ir/api/v1/health
+curl -i -X OPTIONS "https://physiocoach-api-dev.devbench.ir/api/v1/assessments" \
   -H "Origin: https://dev.physiocoach-ai-web.pages.dev" \
   -H "Access-Control-Request-Method: POST" \
   -H "Access-Control-Request-Headers: authorization,content-type"
 
-curl -i https://physiocoach-ai-api.otconnect.ir/api/v1/health
-curl -i -X OPTIONS "https://physiocoach-ai-api.otconnect.ir/api/v1/assessments" \
-  -H "Origin: https://physiocoach.otconnect.ir" \
+curl -i https://physiocoach-api.devbench.ir/api/v1/health
+curl -i -X OPTIONS "https://physiocoach-api.devbench.ir/api/v1/assessments" \
+  -H "Origin: https://physiocoach.devbench.ir" \
   -H "Access-Control-Request-Method: POST" \
   -H "Access-Control-Request-Headers: authorization,content-type"
 ```
@@ -135,13 +135,13 @@ memory; rotating refresh tokens are persisted in browser storage.
 Google OAuth redirect URIs:
 
 ```text
-https://physiocoach-ai-api-dev.otconnect.ir/api/v1/auth/google/callback
-https://physiocoach-ai-api.otconnect.ir/api/v1/auth/google/callback
+https://physiocoach-api-dev.devbench.ir/api/v1/auth/google/callback
+https://physiocoach-api.devbench.ir/api/v1/auth/google/callback
 ```
 
 Allowed OAuth return origins:
 
 ```text
 https://dev.physiocoach-ai-web.pages.dev
-https://physiocoach.otconnect.ir
+https://physiocoach.devbench.ir
 ```

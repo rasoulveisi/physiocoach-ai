@@ -14,7 +14,7 @@
   - `expo-speech`: Text-to-Speech rest timer countdowns and exercise announcements.
   - `expo-keep-awake`: Screen wake lock during active workout sessions.
   - `expo-status-bar`: Immersive dark status bar matching `#090D15`.
-- **API & Contracts**: REST API client targeting `https://physiocoach-ai-api.otconnect.ir/api/v1` (and local Worker proxy).
+- **API & Contracts**: REST API client targeting `https://physiocoach-api.devbench.ir/api/v1` (and local Worker proxy).
 - **Testing Workflow**: Free **Expo Go** app on physical Android device (zero Android Studio/emulator disk footprint on Mac).
 
 ---

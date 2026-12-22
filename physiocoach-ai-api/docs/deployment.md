@@ -6,9 +6,9 @@ Target free-tier dual-environment deployment:
 
 ```text
 Worker name: physiocoach-ai-api-dev
-Public API base URL: https://physiocoach-ai-api-dev.otconnect.ir/api/v1
+Public API base URL: https://physiocoach-api-dev.devbench.ir/api/v1
 Frontend origin (dev): https://dev.physiocoach-ai-web.pages.dev
-Frontend origin (prod): https://physiocoach.otconnect.ir
+Frontend origin (prod): https://physiocoach.devbench.ir
 Database: physiocoach_dev
 AI gateway: OpenRouter
 Auth issuer: First-party JWT auth
@@ -18,8 +18,8 @@ Production:
 
 ```text
 Worker name: physiocoach-ai-api
-Public API base URL: https://physiocoach-ai-api.otconnect.ir/api/v1
-Frontend origin (prod): https://physiocoach.otconnect.ir
+Public API base URL: https://physiocoach-api.devbench.ir/api/v1
+Frontend origin (prod): https://physiocoach.devbench.ir
 Database: physiocoach_prod
 ```
 
@@ -146,8 +146,8 @@ these redirect URIs:
 
 ```text
 http://localhost:8787/api/v1/auth/google/callback
-https://physiocoach-ai-api-dev.otconnect.ir/api/v1/auth/google/callback
-https://physiocoach-ai-api.otconnect.ir/api/v1/auth/google/callback
+https://physiocoach-api-dev.devbench.ir/api/v1/auth/google/callback
+https://physiocoach-api.devbench.ir/api/v1/auth/google/callback
 ```
 
 ## Real Environment Files (API)
@@ -241,20 +241,20 @@ The dev Worker is exposed through a Cloudflare custom domain:
 name = "physiocoach-ai-api-dev"
 workers_dev = true
 routes = [
-  { pattern = "physiocoach-ai-api-dev.otconnect.ir", custom_domain = true }
+  { pattern = "physiocoach-api-dev.devbench.ir", custom_domain = true }
 ]
 ```
 
 This creates:
 
 ```text
-https://physiocoach-ai-api-dev.otconnect.ir/api/v1
+https://physiocoach-api-dev.devbench.ir/api/v1
 ```
 
 Use this value in Cloudflare Pages:
 
 ```text
-NG_APP_API_BASE_URL=https://physiocoach-ai-api-dev.otconnect.ir/api/v1
+NG_APP_API_BASE_URL=https://physiocoach-api-dev.devbench.ir/api/v1
 ```
 
 If you create a production custom domain later, use the same pattern, for example:
@@ -264,7 +264,7 @@ If you create a production custom domain later, use the same pattern, for exampl
 name = "physiocoach-ai-api"
 workers_dev = true
 routes = [
-  { pattern = "physiocoach-ai-api.otconnect.ir", custom_domain = true }
+  { pattern = "physiocoach-api.devbench.ir", custom_domain = true }
 ]
 ```
 
@@ -281,9 +281,9 @@ pnpm deploy:dev
 Verify dev manually:
 
 ```sh
-curl -i https://physiocoach-ai-api-dev.otconnect.ir/api/v1/health
-curl -i -X OPTIONS "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/assessments" \
-  -H "Origin: https://physiocoach.otconnect.ir" \
+curl -i https://physiocoach-api-dev.devbench.ir/api/v1/health
+curl -i -X OPTIONS "https://physiocoach-api-dev.devbench.ir/api/v1/assessments" \
+  -H "Origin: https://physiocoach.devbench.ir" \
   -H "Access-Control-Request-Method: POST" \
   -H "Access-Control-Request-Headers: authorization,content-type"
 ```
@@ -292,7 +292,7 @@ Expected:
 
 - health returns `HTTP/2 200`
 - preflight returns `HTTP/2 204`
-- preflight includes `Access-Control-Allow-Origin: https://physiocoach.otconnect.ir`
+- preflight includes `Access-Control-Allow-Origin: https://physiocoach.devbench.ir`
 
 Deploy production manually:
 
@@ -327,7 +327,7 @@ If you do not provide a token, only the public checks run.
 If Chrome shows CORS/504 and no Worker logs appear, check the API directly:
 
 ```sh
-curl -i https://physiocoach-ai-api-dev.otconnect.ir/api/v1/health
+curl -i https://physiocoach-api-dev.devbench.ir/api/v1/health
 ```
 
 If it returns `302` to `*.cloudflareaccess.com`, Cloudflare Access is protecting

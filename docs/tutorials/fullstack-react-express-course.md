@@ -431,7 +431,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, next
     .status(status)
     .type('application/problem+json')
     .json({
-      type: `https://physiocoach.otconnect.ir/problems/${status}`,
+      type: `https://physiocoach.devbench.ir/problems/${status}`,
       title: statusTitles[status] || 'Request Failed',
       detail: candidate.message || 'Unexpected API error.',
       instance: req.originalUrl,
@@ -1208,7 +1208,7 @@ export function getApiBaseUrl(): string {
   ) {
     return '/api/v1';
   }
-  return 'https://physiocoach-ai-api.otconnect.ir/api/v1';
+  return 'https://physiocoach-api.devbench.ir/api/v1';
 }
 ```
 
@@ -1632,7 +1632,7 @@ Server problem+json (from `src/middleware/error.ts`) and client mirror (`Problem
 
 | Field | Server value | Client use |
 | --- | --- | --- |
-| `type` | `https://physiocoach.otconnect.ir/problems/<status>` | ignored |
+| `type` | `https://physiocoach.devbench.ir/problems/<status>` | ignored |
 | `title` | e.g. `Unauthorized` | fallback message |
 | `detail` | error message (user-facing) | `ApiError.message` |
 | `status` | resolved status | branch on number |

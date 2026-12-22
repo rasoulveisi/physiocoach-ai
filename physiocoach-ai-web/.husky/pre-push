@@ -11,10 +11,10 @@ SYNC_ENV_ARGS=""
 
 case "$branch" in
   *prod*|*main*)
-    SYNC_ENV_ARGS="NG_APP_ENV=production NG_APP_API_BASE_URL=https://physiocoach-ai-api.otconnect.ir/api/v1"
+    SYNC_ENV_ARGS="NG_APP_ENV=production NG_APP_API_BASE_URL=https://physiocoach-api.devbench.ir/api/v1"
     ;;
   *dev*)
-    SYNC_ENV_ARGS="NG_APP_ENV=development NG_APP_API_BASE_URL=https://physiocoach-ai-api-dev.otconnect.ir/api/v1"
+    SYNC_ENV_ARGS="NG_APP_ENV=development NG_APP_API_BASE_URL=https://physiocoach-api-dev.devbench.ir/api/v1"
     ;;
   *)
     ;;

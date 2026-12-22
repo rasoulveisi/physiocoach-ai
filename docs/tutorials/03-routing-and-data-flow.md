@@ -166,7 +166,7 @@ export function getApiBaseUrl(): string {
   ) {
     return '/api/v1';
   }
-  return 'https://physiocoach-ai-api.otconnect.ir/api/v1';
+  return 'https://physiocoach-api.devbench.ir/api/v1';
 }
 
 export const API_URL = getApiBaseUrl();
