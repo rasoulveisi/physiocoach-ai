@@ -41,11 +41,11 @@ Readiness compares the evaluated `review_revision`; repeat review if it reports
 
 ```bash
 curl -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/catalogs/$CATALOG_ID/coverage"
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/catalogs/$CATALOG_ID/coverage"
 curl -X POST -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/catalogs/$CATALOG_ID/ready"
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/catalogs/$CATALOG_ID/ready"
 curl -X POST -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/catalogs/$CATALOG_ID/activate"
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/catalogs/$CATALOG_ID/activate"
 ```
 
 Do this in dev first. Activation atomically retires the previous active catalog
@@ -63,9 +63,9 @@ exercises are intentional and does not merge their stable source IDs:
 NORMALIZED_NAME='lever chest press'
 NORMALIZED_NAME_ENCODED="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$NORMALIZED_NAME")"
 curl -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/catalogs/$CATALOG_ID/duplicate-reviews"
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/catalogs/$CATALOG_ID/duplicate-reviews"
 curl -X POST -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" -H 'Content-Type: application/json' \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/catalogs/$CATALOG_ID/duplicate-reviews/$NORMALIZED_NAME_ENCODED/resolve" \
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/catalogs/$CATALOG_ID/duplicate-reviews/$NORMALIZED_NAME_ENCODED/resolve" \
   --data '{"reason":"Both source exercises are intentional","reviewedBy":"admin@example.com"}'
 ```
 
@@ -82,7 +82,7 @@ override (the `attributes` object must contain every derived attribute):
 
 ```bash
 curl -X PATCH -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" -H 'Content-Type: application/json' \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/exercises/$EXERCISE_ID/catalog-metadata" \
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/exercises/$EXERCISE_ID/catalog-metadata" \
   --data '{"catalogVersionId":"'$CATALOG_ID'","movementPattern":"core","attributes":{"movementPattern":"core","loadedRegions":[],"impactLevel":"low","spinalLoad":"low","balanceDemand":"low","technicalComplexity":"beginner","overhead":false,"behindNeck":false,"deepFlexion":false,"explosive":false,"unilateral":false,"rotational":false,"inverted":false},"reason":"Reviewed source instructions","reviewedBy":"admin@example.com"}'
 ```
 
@@ -94,7 +94,7 @@ recorded as the reviewer.
 EXERCISE_ID='ex_catalog_example_0001'
 ANALYSIS_VERSION='safety-v1'
 curl -X PATCH -H "Authorization: Bearer $AUTH_ACCESS_TOKEN" -H 'Content-Type: application/json' \
-  "https://physiocoach-ai-api-dev.otconnect.ir/api/v1/admin/exercises/$EXERCISE_ID/safety" \
+  "https://physiocoach-api-dev.devbench.ir/api/v1/admin/exercises/$EXERCISE_ID/safety" \
   --data '{"rating":"avoid","reason":"Unsafe without the documented modification.","analysisVersion":"'$ANALYSIS_VERSION'"}'
 ```
 

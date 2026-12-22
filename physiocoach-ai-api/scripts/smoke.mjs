@@ -15,7 +15,7 @@ const activeCatalogId = process.env.API_SMOKE_ACTIVE_CATALOG_ID?.trim() || '';
 const envTargets = {
   dev: {
     name: 'dev',
-    baseUrl: 'https://physiocoach-ai-api-dev.otconnect.ir/api/v1',
+    baseUrl: 'https://physiocoach-api-dev.devbench.ir/api/v1',
     webOrigin: 'https://dev.physiocoach-ai-web.pages.dev',
   },
   prod: {

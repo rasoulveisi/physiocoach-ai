@@ -130,7 +130,7 @@ function defaultApiUrl(environment) {
   }
 
   if (environment === 'development') {
-    return 'https://physiocoach-ai-api-dev.otconnect.ir/api/v1';
+    return 'https://physiocoach-api-dev.devbench.ir/api/v1';
   }
 
   return 'http://localhost:8787/api/v1';
