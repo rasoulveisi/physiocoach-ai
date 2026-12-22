@@ -15,7 +15,5 @@ coverage
 *.log
 seed-output/
 seed-input/
-wrangler.jsonc
 wrangler.toml
-!wrangler.jsonc.example
 !wrangler.toml.example

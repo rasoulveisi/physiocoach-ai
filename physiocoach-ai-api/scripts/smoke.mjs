@@ -20,8 +20,8 @@ const envTargets = {
   },
   prod: {
     name: 'prod',
-    baseUrl: 'https://physiocoach-ai-api.otconnect.ir/api/v1',
-    webOrigin: 'https://physiocoach.otconnect.ir',
+    baseUrl: 'https://physiocoach-api.devbench.ir/api/v1',
+    webOrigin: 'https://physiocoach.devbench.ir',
   },
 };
 

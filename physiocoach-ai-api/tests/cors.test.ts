@@ -18,30 +18,30 @@ describe('cors origins', () => {
   it('matches wildcard subdomain patterns', () => {
     expect(
       isCorsOriginAllowed(
-        'https://deploy-preview-2--physiocoach.otconnect.ir',
-        'https://*.physiocoach.otconnect.ir',
+        'https://deploy-preview-2--physiocoach.devbench.ir',
+        'https://*.physiocoach.devbench.ir',
       ),
     ).toBe(true);
   });
 
   it('does not match root host for wildcard subdomain pattern', () => {
     expect(
-      isCorsOriginAllowed('https://physiocoach.otconnect.ir', 'https://*.physiocoach.otconnect.ir'),
+      isCorsOriginAllowed('https://physiocoach.devbench.ir', 'https://*.physiocoach.devbench.ir'),
     ).toBe(false);
   });
 
   it('allows configured production and development frontend domains', () => {
     const configuredOrigin =
-      'https://physiocoach.otconnect.ir,https://dev.physiocoach-ai-web.pages.dev';
+      'https://physiocoach.devbench.ir,https://dev.physiocoach-ai-web.pages.dev';
 
-    expect(isCorsOriginAllowed('https://physiocoach.otconnect.ir', configuredOrigin)).toBe(true);
+    expect(isCorsOriginAllowed('https://physiocoach.devbench.ir', configuredOrigin)).toBe(true);
     expect(isCorsOriginAllowed('https://dev.physiocoach-ai-web.pages.dev', configuredOrigin)).toBe(
       true,
     );
   });
 
   it('allows the production Android and Web hostname from default origins', () => {
-    expect(isCorsOriginAllowed('https://physiocoach.otconnect.ir', DEFAULT_CORS_ORIGIN)).toBe(true);
+    expect(isCorsOriginAllowed('https://physiocoach.devbench.ir', DEFAULT_CORS_ORIGIN)).toBe(true);
     expect(
       isCorsOriginAllowed('https://dev.physiocoach-ai-web.pages.dev', DEFAULT_CORS_ORIGIN),
     ).toBe(true);
@@ -49,9 +49,9 @@ describe('cors origins', () => {
 
   it('does not mirror configured production HTTPS origins to HTTP', () => {
     expect(
-      isCorsOriginAllowed('http://physiocoach.otconnect.ir', 'https://physiocoach.otconnect.ir'),
+      isCorsOriginAllowed('http://physiocoach.devbench.ir', 'https://physiocoach.devbench.ir'),
     ).toBe(false);
-    expect(isCorsOriginAllowed('http://foo.otconnect.ir', 'https://*.otconnect.ir')).toBe(false);
+    expect(isCorsOriginAllowed('http://foo.devbench.ir', 'https://*.devbench.ir')).toBe(false);
   });
 
   it('allows configured localhost origin on dev API', () => {
@@ -65,8 +65,8 @@ describe('cors origins', () => {
 
   it('rejects non-matching origins', () => {
     expect(
-      isCorsOriginAllowed('https://evil.example.com', 'https://*.physiocoach.otconnect.ir'),
+      isCorsOriginAllowed('https://evil.example.com', 'https://*.physiocoach.devbench.ir'),
     ).toBe(false);
-    expect(isCorsOriginAllowed(null, 'https://physiocoach.otconnect.ir')).toBe(false);
+    expect(isCorsOriginAllowed(null, 'https://physiocoach.devbench.ir')).toBe(false);
   });
 });

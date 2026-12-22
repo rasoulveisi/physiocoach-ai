@@ -261,7 +261,7 @@ export function createAuthRoutes() {
     const returnTo = resolveOAuthReturnTo(c);
 
     if (!config) {
-      const returnUrl = returnTo || 'https://physiocoach.otconnect.ir/oauth-callback';
+      const returnUrl = returnTo || 'https://physiocoach.devbench.ir/oauth-callback';
       const targetUrl = new URL(returnUrl);
       targetUrl.searchParams.set('code', 'oauth-dev-code');
       targetUrl.searchParams.set('state', 'oauth-dev-state');

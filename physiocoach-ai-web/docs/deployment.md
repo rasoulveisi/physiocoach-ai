@@ -3,9 +3,9 @@
 Current Cloudflare Pages deployment:
 
 ```text
-Production web: https://physiocoach.otconnect.ir
+Production web: https://physiocoach.devbench.ir
 Development web: https://dev.physiocoach-ai-web.pages.dev
-Production API: https://physiocoach-ai-api.otconnect.ir/api/v1
+Production API: https://physiocoach-api.devbench.ir/api/v1
 Development API: https://physiocoach-ai-api-dev.otconnect.ir/api/v1
 Auth provider: first-party API JWT + rotating refresh tokens
 AI provider: OpenRouter through the Cloudflare Worker
@@ -16,15 +16,16 @@ AI provider: OpenRouter through the Cloudflare Worker
 Use Cloudflare Pages for the frontend.
 
 ```text
-Build command: pnpm build
-Build output directory: dist/physiocoach-ai-web/browser
+Root directory: physiocoach-ai-web
+Build command: npm run build
+Build output directory: dist
 ```
 
 Branch/domain mapping:
 
 ```text
 dev  -> https://dev.physiocoach-ai-web.pages.dev
-prod -> https://physiocoach.otconnect.ir
+prod -> https://physiocoach.devbench.ir
 ```
 
 The frontend runtime config is generated at build time by
@@ -41,7 +42,7 @@ NG_APP_API_BASE_URL=https://physiocoach-ai-api-dev.otconnect.ir/api/v1
 
 # production
 NG_APP_ENV=production
-NG_APP_API_BASE_URL=https://physiocoach-ai-api.otconnect.ir/api/v1
+NG_APP_API_BASE_URL=https://physiocoach-api.devbench.ir/api/v1
 ```
 
 Local env files use the same values:

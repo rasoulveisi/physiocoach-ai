@@ -3,7 +3,7 @@ const targetArg = args.get('target') || args.get('env') || 'all';
 
 const targets = {
   dev: 'https://dev.physiocoach-ai-web.pages.dev',
-  prod: 'https://physiocoach.otconnect.ir',
+  prod: 'https://physiocoach.devbench.ir',
 };
 
 const targetList =

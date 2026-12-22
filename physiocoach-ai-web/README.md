@@ -4,8 +4,8 @@ React 19 Progressive Web App (PWA) frontend for PhysioCoach AI.
 
 ## Live Endpoints
 
-- **Production Web**: [physiocoach.otconnect.ir](https://physiocoach.otconnect.ir)
-- **Production API**: [physiocoach-ai-api.otconnect.ir/api/v1](https://physiocoach-ai-api.otconnect.ir/api/v1)
+- **Production Web**: [physiocoach.devbench.ir](https://physiocoach.devbench.ir)
+- **Production API**: [physiocoach-api.devbench.ir/api/v1](https://physiocoach-api.devbench.ir/api/v1)
 
 ---
 
