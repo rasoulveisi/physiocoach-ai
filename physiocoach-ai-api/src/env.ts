@@ -14,7 +14,7 @@ export const envSchema = z.object({
   GOOGLE_OAUTH_REDIRECT_URI: z.string().url().optional(),
   OPENROUTER_API_KEY: z.string().min(1),
   OPENROUTER_BASE_URL: z.string().url().default('https://openrouter.ai/api/v1'),
-  OPENROUTER_REFERER: z.string().url().default('https://physiocoach.otconnect.ir'),
+  OPENROUTER_REFERER: z.string().url().default('https://physiocoach.devbench.ir'),
   OPENROUTER_TITLE: z.string().min(1).default('PhysioCoach AI'),
   WORKOUT_MODEL_PRIMARY: z.string().min(1),
   WORKOUT_MODEL_FALLBACKS: z.string().default(''),

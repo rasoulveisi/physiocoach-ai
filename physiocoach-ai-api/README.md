@@ -4,8 +4,8 @@ Cloudflare Workers serverless API for PhysioCoach AI. Powered by `cloudflare:nod
 
 ## Live Endpoints
 
-- **Production API**: [physiocoach-ai-api.otconnect.ir/api/v1](https://physiocoach-ai-api.otconnect.ir/api/v1)
-- **Health Check**: [physiocoach-ai-api.otconnect.ir/api/v1/health](https://physiocoach-ai-api.otconnect.ir/api/v1/health)
+- **Production API**: [physiocoach-api.devbench.ir/api/v1](https://physiocoach-api.devbench.ir/api/v1)
+- **Health Check**: [physiocoach-api.devbench.ir/api/v1/health](https://physiocoach-api.devbench.ir/api/v1/health)
 
 ---
 

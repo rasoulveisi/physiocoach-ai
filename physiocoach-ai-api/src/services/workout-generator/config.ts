@@ -176,7 +176,7 @@ export function createWorkoutPlanProvider(env: Partial<WorkoutPlanProviderConfig
       ? createOpenRouterDirectProvider({
           apiKey: openRouterApiKey,
           baseUrl: env.OPENROUTER_BASE_URL ?? 'https://openrouter.ai/api/v1',
-          referer: env.OPENROUTER_REFERER ?? 'https://physiocoach.otconnect.ir',
+          referer: env.OPENROUTER_REFERER ?? 'https://physiocoach.devbench.ir',
           title: env.OPENROUTER_TITLE ?? 'PhysioCoach AI',
           defaultPrimaryModel: primaryModel,
           defaultTimeoutMs: timeoutMs,

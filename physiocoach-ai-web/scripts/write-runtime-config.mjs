@@ -126,7 +126,7 @@ function detectDefaultEnvironment(env) {
 
 function defaultApiUrl(environment) {
   if (environment === 'production') {
-    return 'https://physiocoach-ai-api.otconnect.ir/api/v1';
+    return 'https://physiocoach-api.devbench.ir/api/v1';
   }
 
   if (environment === 'development') {

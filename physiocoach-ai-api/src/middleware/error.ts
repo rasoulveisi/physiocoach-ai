@@ -42,7 +42,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     .status(status)
     .type('application/problem+json')
     .json({
-      type: `https://physiocoach.otconnect.ir/problems/${status}`,
+      type: `https://physiocoach.devbench.ir/problems/${status}`,
       title: STATUS_TITLES[status] || 'Request Failed',
       detail: candidate.message || 'Unexpected API error.',
       instance: req.originalUrl,

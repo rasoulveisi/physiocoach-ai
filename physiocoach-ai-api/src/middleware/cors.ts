@@ -13,7 +13,7 @@ export const DEFAULT_CORS_ORIGIN = [
   'https://127.0.0.1:4200',
   'https://127.0.0.1:4300',
   'https://127.0.0.1:8787',
-  'https://physiocoach.otconnect.ir',
+  'https://physiocoach.devbench.ir',
   'https://dev.physiocoach-ai-web.pages.dev',
 ].join(',');
 
